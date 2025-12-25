@@ -15,7 +15,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import { Button } from '../ui/button'
 import { Badge } from '../ui/badge'
-import { Bell, ChevronDown, LogOut, Settings, User, HelpCircle, CreditCard } from 'lucide-react'
+import { Bell, ChevronDown, LogOut, Settings, User, HelpCircle, CreditCard, Plus } from 'lucide-react'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -25,6 +25,8 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb"
 import { usePathname } from 'next/navigation'
+import NeumorphButton from '../ui/neumorph-button'
+import { PrimaryButton } from '../primary-button'
 
 const user = {
   name: "John Doe",
@@ -88,12 +90,9 @@ export const Header = () => {
           </span>
         </Button>
 
-        {/* Help */}
-        <Button variant="ghost" size="icon" className="hidden md:flex">
-          <HelpCircle className="h-5 w-5" />
-        </Button>
+        <PrimaryButton intensity={2} iconRight={<Plus className='size-5' />}>Create</PrimaryButton>
 
-        <Separator orientation="vertical" className="h-6 hidden sm:block" />
+        <Separator orientation="vertical" className="hidden sm:block" />
 
         {/* User Menu */}
         <DropdownMenu>
