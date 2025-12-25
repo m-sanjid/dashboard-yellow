@@ -1,10 +1,8 @@
-import { cn } from "@/lib/utils"
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { MoreHorizontal, FileDown } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { FileDown, Users, ArrowRight } from "lucide-react"
+import { PrimaryButton } from "@/components/primary-button"
 
 const clients = [
   {
@@ -51,76 +49,73 @@ const clients = [
 
 export function ClientTable() {
   return (
-    <Card className="border-none shadow-sm">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <div>
-          <CardTitle className="text-lg font-bold">Recent Filings</CardTitle>
-          <CardDescription>A list of recently processed tax filings for your clients.</CardDescription>
-        </div>
-        <Button variant="outline" size="sm" className="gap-2 rounded-lg bg-transparent">
-          <FileDown className="h-4 w-4" />
-          Export CSV
-        </Button>
-      </CardHeader>
-      <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow className="hover:bg-transparent">
-              <TableHead className="w-[250px]">Client</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Filing Date</TableHead>
-              <TableHead className="text-right">Fees</TableHead>
-              <TableHead className="w-[50px]"></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
+    <div className="p-1 border rounded-[16px] bg-neutral-50">
+      <Card className="rounded-[12px]">
+        <CardHeader className="flex flex-row items-center justify-between">
+          <div>
+            <CardTitle className="text-lg font-bold">Recent Filings</CardTitle>
+            <p className="text-sm text-muted-foreground mt-1">A list of recently processed tax filings for your clients.</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="flex items-center size-12 border rounded-lg border-primary/20 bg-accent justify-center">
+              <Users className="h-5 w-5 text-muted-foreground" />
+            </div>
+            <PrimaryButton intensity={1} iconRight={<FileDown className="size-4" />}>
+              Export CSV
+            </PrimaryButton>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-3">
             {clients.map((client) => (
-              <TableRow key={client.id} className="group transition-colors hover:bg-muted/50">
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <Avatar className="h-8 w-8">
-                      <AvatarImage src={client.avatar || "/placeholder.svg"} />
-                      <AvatarFallback>{client.name[0]}</AvatarFallback>
-                    </Avatar>
-                    <div className="flex flex-col">
-                      <span className="font-medium text-sm">{client.name}</span>
-                      <span className="text-[10px] text-muted-foreground">{client.email}</span>
-                    </div>
+              <div
+                key={client.id}
+                className="group flex items-center justify-between p-4 rounded-lg border bg-background hover:translate-y-[-2px] transition-all duration-300 relative overflow-hidden"
+              >
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-10 w-10 border">
+                    <AvatarImage src={client.avatar || "/placeholder.svg"} />
+                    <AvatarFallback>{client.name[0]}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-medium">{client.name}</p>
+                    <p className="text-xs text-muted-foreground">{client.email}</p>
                   </div>
-                </TableCell>
-                <TableCell className="text-sm">{client.type}</TableCell>
-                <TableCell>
+                </div>
+
+                <div className="flex items-center gap-4">
                   <Badge
                     variant="outline"
-                    className={cn(
-                      "rounded-full px-2 py-0 text-[10px] font-medium border-none",
+                    className="bg-primary/10 text-primary border border-primary/30"
+                  >
+                    {client.type}
+                  </Badge>
+
+                  <Badge
+                    variant="default"
+                    className={
                       client.status === "Completed"
-                        ? "bg-green-100 text-green-700"
+                        ? "bg-green-500/20 text-green-600 border border-green-500"
                         : client.status === "In Progress"
-                          ? "bg-blue-100 text-blue-700"
-                          : "bg-yellow-100 text-yellow-700",
-                    )}
+                          ? "bg-blue-500/20 text-blue-600 border border-blue-500"
+                          : "bg-yellow-500/20 text-yellow-600 border border-yellow-500"
+                    }
                   >
                     {client.status}
                   </Badge>
-                </TableCell>
-                <TableCell className="text-sm text-muted-foreground">{client.filingDate}</TableCell>
-                <TableCell className="text-right font-medium text-sm">{client.amount}</TableCell>
-                <TableCell>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
-                  >
-                    <MoreHorizontal className="h-4 w-4" />
-                  </Button>
-                </TableCell>
-              </TableRow>
+
+                  <div className="text-right min-w-[100px]">
+                    <p className="font-bold">{client.amount}</p>
+                    <p className="text-xs text-muted-foreground">{client.filingDate}</p>
+                  </div>
+
+                  <ArrowRight className="text-white p-1 bg-primary rounded-full -rotate-45 blur-sm group-hover:blur-none translate-x-20 group-hover:translate-x-0 transition-all duration-300 size-6" />
+                </div>
+              </div>
             ))}
-          </TableBody>
-        </Table>
-      </CardContent>
-    </Card>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   )
 }
